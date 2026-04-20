@@ -1,0 +1,46 @@
+/* Shared AppIcon — used across About, Features, Services, HowItWorks */
+
+.icon {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(249,143,17,0.14) 0%, rgba(230,81,0,0.08) 100%);
+  border: 1px solid rgba(249,143,17,0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform .25s, border-color .25s, background .25s;
+  overflow: hidden;
+}
+.icon:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: rgba(249,143,17,0.55);
+  background: linear-gradient(145deg, rgba(249,143,17,0.22) 0%, rgba(230,81,0,0.14) 100%);
+}
+
+/* Sizes */
+.sm { width: 48px;  height: 48px;  border-radius: 14px; margin-bottom: 14px; }
+.md { width: 56px;  height: 56px;  border-radius: 16px; margin-bottom: 18px; }
+.lg { width: 68px;  height: 68px;  border-radius: 18px; margin-bottom: 22px; }
+
+/* Inner radial glow behind SVG */
+.glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 40%, rgba(249,143,17,0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* SVG wrapper */
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--g1);
+}
+.sm .inner svg { width: 22px; height: 22px; }
+.md .inner svg { width: 26px; height: 26px; }
+.lg .inner svg { width: 32px; height: 32px; }

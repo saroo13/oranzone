@@ -1,0 +1,55 @@
+.bg   { background: var(--surface); }
+.head { text-align: center; margin-bottom: 56px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 26px; padding: 40px;
+  position: relative; overflow: hidden;
+  transition: border-color .3s, transform .3s;
+}
+.card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad); transform: scaleX(0); transform-origin: left;
+  transition: transform .35s;
+}
+.card:hover { border-color: rgba(249,143,17,.32); transform: translateY(-6px); }
+.card:hover::after { transform: scaleX(1); }
+
+.sTag {
+  display: inline-block;
+  background: rgba(249,143,17,.13); border: 1px solid rgba(249,143,17,.28);
+  color: var(--g1); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px; margin-bottom: 18px;
+}
+.card h3 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.sub { font-size: 15px; font-weight: 600; color: var(--g1); margin-bottom: 16px; }
+.card > p { color: var(--white); font-size: 15px; line-height: 1.8; margin-bottom: 22px; opacity: 0.75; }
+
+.listLabel {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;
+}
+.list {
+  list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px;
+}
+.list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--white); }
+.list li::before {
+  content: '✓'; color: var(--g1); font-weight: 700; font-size: 13px;
+  flex-shrink: 0; margin-top: 1px;
+}
+
+.reasons {
+  background: rgba(249,143,17,.05); border: 1px solid rgba(249,143,17,.14);
+  border-radius: 14px; padding: 20px;
+}
+.reasons h5 {
+  font-size: 12px; font-weight: 700; color: var(--g1);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;
+}
+.reasons ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.reasons li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--white); }
+.reasons li::before { content: '→'; color: var(--g1); font-weight: 700; flex-shrink: 0; }
+
+@media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }

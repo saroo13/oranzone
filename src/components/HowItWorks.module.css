@@ -1,0 +1,191 @@
+.head { text-align: center; margin-bottom: 56px; }
+
+/* ── Badges row ── */
+.badgesRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  margin-bottom: 20px;
+}
+
+/* ── Line segments — each sits strictly between two hearts ── */
+/* Heart centers: 12.5%, 37.5%, 62.5%, 87.5% | heart half-width: 36px */
+.seg {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left;
+  background: var(--grad);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(249,143,17,0.5);
+  z-index: 1;
+  transition: none;
+}
+/* Segment 1: right-edge of heart1 → left-edge of heart2 */
+.seg1 { left: calc(12.5% + 36px); right: calc(62.5% + 36px); }
+/* Segment 2: right-edge of heart2 → left-edge of heart3 */
+.seg2 { left: calc(37.5% + 36px); right: calc(37.5% + 36px); }
+/* Segment 3: right-edge of heart3 → left-edge of heart4 */
+.seg3 { left: calc(62.5% + 36px); right: calc(12.5% + 36px); }
+
+.seg.segDraw {
+  animation: segFill 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes segFill {
+  from { transform: translateY(-50%) scaleX(0); }
+  to   { transform: translateY(-50%) scaleX(1); }
+}
+
+/* ── Badge wrap ── */
+.badgeWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  padding: 20px 0;
+}
+
+/* ── Heart badge ── */
+.badge {
+  width: 72px; height: 72px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.badge::before { display: none; }
+.badge::after  { display: none; }
+
+/* Heart SVG — always clean, no filter (prevents rectangular box glow) */
+.heartSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: none;
+}
+
+/* Radial glow spot behind the heart — shape-safe, no box */
+.heartGlowBg {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,143,17,0.55) 0%, rgba(249,143,17,0.18) 45%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+/* Triggered via JS: heartGlow class on badgeWrap */
+.heartGlow .heartGlowBg {
+  opacity: 1;
+  animation: glowPop 0.6s ease forwards;
+}
+@keyframes glowPop {
+  0%   { opacity: 0;    transform: scale(0.7); }
+  45%  { opacity: 1;    transform: scale(1.15); }
+  100% { opacity: 0.75; transform: scale(1); }
+}
+.heartGlow .badge {
+  animation: heartPulse 0.55s ease forwards;
+}
+@keyframes heartPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.15); }
+  70%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.badgeNum {
+  position: relative;
+  z-index: 1;
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+/* ── Cards row ── */
+.cardsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 20px;
+  text-align: center;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+  opacity: 0;
+  animation: fadeUp 0.55s ease forwards;
+}
+
+/* Orange outline drawing animation — triggered per card by JS */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid rgba(249,143,17,0.8);
+  border-radius: 21px;
+  pointer-events: none;
+  z-index: 1;
+  clip-path: inset(0 100% 0 0 round 21px);
+  opacity: 0;
+}
+.cardActive::before {
+  opacity: 1;
+  animation: drawOutline 0.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes drawOutline {
+  0%   { clip-path: inset(0 100% 0 0 round 21px); }
+  100% { clip-path: inset(0 0%   0 0 round 21px); }
+}
+.cardActive {
+  border-color: rgba(249,143,17,0.28);
+  box-shadow: 0 0 22px rgba(249,143,17,0.12);
+}
+.card:hover {
+  border-color: rgba(249,143,17,0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.2);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cardIcon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(249,143,17,0.09);
+  border: 1px solid rgba(249,143,17,0.22);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--g1);
+  margin: 0 auto 14px;
+  transition: background .25s;
+}
+.card:hover .cardIcon { background: rgba(249,143,17,0.18); }
+.cardIcon svg { width: 20px; height: 20px; }
+.card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+.card p  { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+@media (max-width: 1024px) {
+  .badgesRow { grid-template-columns: repeat(4, 1fr); }
+  .cardsRow  { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .lineBg, .lineFill { display: none; }
+  .badgesRow { grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .badge     { width: 54px; height: 54px; }
+  .badgeNum  { font-size: 18px; }
+  .cardsRow  { grid-template-columns: 1fr; }
+}

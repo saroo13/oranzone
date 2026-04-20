@@ -1,0 +1,30 @@
+.bg   { background: var(--surface); }
+.head { text-align: center; margin-bottom: 56px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 26px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at top left, rgba(249,143,17,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.card:hover {
+  border-color: rgba(249,143,17,0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(249,143,17,0.1);
+}
+.card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.card p  { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+@media (max-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px)  { .grid { grid-template-columns: 1fr; } }
